@@ -1,0 +1,33 @@
+:root {
+  --bg: #f7f4ff;
+  --card: #ffffff;
+  --accent: #7c6ee6;
+  --ink: #2d2a4a;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Inter, system-ui, sans-serif; background: linear-gradient(145deg,#fef6ff,#ecfff7); color: var(--ink); }
+.topbar { position: sticky; top: 0; display: flex; justify-content: space-between; padding: 12px 18px; background: #fff; border-bottom: 1px solid #ece8ff; }
+.logo { font-weight: 700; }
+.currencies { display: flex; gap: 14px; align-items: center; }
+.layout { display: grid; grid-template-columns: minmax(280px,30%) 1fr; gap: 16px; padding: 16px; }
+.card { background: var(--card); border-radius: 14px; padding: 14px; box-shadow: 0 8px 20px rgba(100,80,170,.08); }
+.left-panel .avatar { font-size: 84px; text-align: center; animation: float 2.2s ease-in-out infinite; }
+@keyframes float { 0%,100%{ transform: translateY(0);} 50%{ transform: translateY(-7px);} }
+.bars label { display: block; margin: 6px 0; }
+progress { width: 100%; height: 14px; }
+.stats { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; margin: 10px 0; }
+.inner { margin-top: 12px; }
+textarea, input, select, button { width: 100%; margin-top: 8px; border-radius: 10px; border: 1px solid #d8d2f4; padding: 9px; font: inherit; }
+button { cursor: pointer; background: var(--accent); color: #fff; border: none; font-weight: 600; }
+.actions { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; }
+.action { background: #4f46b8; }
+.tab { margin-top: 12px; display: none; }
+.tab.active { display: block; }
+.task { border: 1px solid #ece9ff; border-radius: 12px; padding: 8px; margin-top: 8px; display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: start; }
+.task small { color: #655e89; }
+.task.done { opacity: .6; text-decoration: line-through; }
+#personalityJson,#adventureLog { white-space: pre-wrap; background:#f8f7ff; border: 1px dashed #d9d5f7; padding: 10px; border-radius: 10px; min-height: 80px; }
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; }
+  .actions { grid-template-columns: 1fr; }
+}

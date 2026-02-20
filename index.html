@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>QuestCompanion</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="logo">🧭 QuestCompanion</div>
+      <div class="currencies">
+        <span id="displayName">Adventurer</span>
+        <span>💰 <b id="gold">0</b></span>
+        <span>💎 <b id="gems">0</b></span>
+      </div>
+    </header>
+
+    <main class="layout">
+      <aside class="left-panel card">
+        <h2>Character</h2>
+        <div class="avatar" id="avatarPreview">🧙</div>
+        <input id="charName" placeholder="Character name" />
+        <div class="bars">
+          <label>HP <progress id="hp" max="100" value="100"></progress></label>
+          <label>Energy <progress id="energy" max="10" value="5"></progress></label>
+          <label>XP <progress id="xp" max="100" value="0"></progress></label>
+        </div>
+        <div class="stats" id="stats"></div>
+
+        <section class="card inner">
+          <h3>Personality Generator</h3>
+          <textarea id="personalityInput" rows="6" placeholder="Describe your AI companion's personality..."></textarea>
+          <button id="generatePersonality">Generate Personality JSON</button>
+          <pre id="personalityJson"></pre>
+        </section>
+      </aside>
+
+      <section class="right-panel">
+        <div class="actions card">
+          <button class="action" data-tab="todo">📋 TO-DO LIST</button>
+          <button class="action" data-tab="adventure">⚔️ ADVENTURE</button>
+          <button class="action" data-tab="rpg">🎭 RPG (Coming Soon)</button>
+        </div>
+
+        <section id="todo" class="tab card active">
+          <h2>Quest Board</h2>
+          <form id="taskForm" class="task-form">
+            <input id="title" maxlength="100" required placeholder="Task title" />
+            <textarea id="description" maxlength="500" placeholder="Description"></textarea>
+            <select id="priority">
+              <option value="normal">⚪ Normal</option>
+              <option value="important">🟡 Important</option>
+              <option value="urgent">🔴 Urgent</option>
+              <option value="legendary">🟣 Legendary</option>
+            </select>
+            <input type="datetime-local" id="dueDate" />
+            <select id="category">
+              <option>Work</option><option>Personal</option><option>Health</option>
+              <option>Learning</option><option>Creative</option><option>Social</option>
+            </select>
+            <select id="duration">
+              <option value="15">15 min</option><option value="30">30 min</option>
+              <option value="60">1 hr</option><option value="120">2 hr</option><option value="180">3 hr+</option>
+            </select>
+            <select id="statAssoc">
+              <option value="STR">STR</option><option value="DEX">DEX</option><option value="CON">CON</option>
+              <option value="INT">INT</option><option value="WIS">WIS</option><option value="CHA">CHA</option>
+            </select>
+            <button>Add New Quest</button>
+          </form>
+          <div id="tasks"></div>
+        </section>
+
+        <section id="adventure" class="tab card">
+          <h2>Adventure</h2>
+          <p id="location">Whispering Meadows (Safe Zone)</p>
+          <button id="adventureBtn">ADVENTURE (Cost 1 ⚡)</button>
+          <pre id="adventureLog"></pre>
+        </section>
+
+        <section id="rpg" class="tab card">
+          <h2>🚧 Sealed Dungeon Door</h2>
+          <p>The dungeon ahead is shrouded in mist... content coming in next update!</p>
+          <ul>
+            <li>Guilds</li><li>Raids</li><li>PvP Arena</li><li>Story Mode</li>
+          </ul>
+        </section>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
